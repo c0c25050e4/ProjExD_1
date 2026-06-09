@@ -20,20 +20,28 @@ def main():
         for event in pg.event.get():
             if event.type == pg.QUIT: return
 
+        x=-1
+        y=0 #演習課題1-1
         key_lst=pg.key.get_pressed()
-        kk_rct.move_ip((-1,0))#演習課題10-1
-
+       
+       
         if key_lst[pg.K_UP]:#上矢印が押されたら
-            kk_rct.move_ip(0,-1)#上に移動
+            x = 0
+            y = -1 #上に移動
 
         if key_lst[pg.K_DOWN]:#下矢印が押されたら
-            kk_rct.move_ip(0,+1)#下に移動
+            x= 0
+            y= +1#下に移動
 
         if key_lst[pg.K_LEFT]:#左矢印が押されたら
-            kk_rct.move_ip(-1,0)#左に移動
+            x= -2
+            y= 0#左に移動
 
         if key_lst[pg.K_RIGHT]:#右矢印が押されたら
-            kk_rct.move_ip(+2,0)#右に移動#演習課題10-2
+            x= +2
+            y= 0#右に移動#演習課題1-2
+            
+        kk_rct.move_ip(x,y)
         x = tmr%3200
         screen.blit(bg_img, [-x, 0])  # 練習5：背景画像を右から左へ
         screen.blit(bg_img2, [-x+1600, 0])  # 練習7：2枚目Surface
