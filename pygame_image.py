@@ -21,6 +21,8 @@ def main():
             if event.type == pg.QUIT: return
 
         key_lst=pg.key.get_pressed()
+        kk_rct.move_ip((-1,0))#演習課題10-1
+
         if key_lst[pg.K_UP]:#上矢印が押されたら
             kk_rct.move_ip(0,-1)#上に移動
 
@@ -31,7 +33,7 @@ def main():
             kk_rct.move_ip(-1,0)#左に移動
 
         if key_lst[pg.K_RIGHT]:#右矢印が押されたら
-            kk_rct.move_ip(+1,0)#右に移動
+            kk_rct.move_ip(+2,0)#右に移動#演習課題10-2
         x = tmr%3200
         screen.blit(bg_img, [-x, 0])  # 練習5：背景画像を右から左へ
         screen.blit(bg_img2, [-x+1600, 0])  # 練習7：2枚目Surface
